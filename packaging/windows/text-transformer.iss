@@ -1,10 +1,10 @@
-; Inno Setup script for the Text Transformer Pro Windows installer.
+; Inno Setup script for the Text Transformer Windows installer.
 ; Build with:
 ;   ISCC.exe /DMyAppVersion=1.1.0 /DRepoRoot=<repo> \
 ;       /DSourceExe=<repo>\dist\TextTransformer-windows.exe \
 ;       /DOutputDir=<repo>\dist\installers packaging\windows\text-transformer.iss
 
-#define MyAppName "Text Transformer Pro"
+#define MyAppName "Text Transformer"
 #define MyAppExeName "TextTransformer.exe"
 #define MyAppPublisher "Pavlenko Evgeniy"
 #define MyAppURL "https://github.com/PavlenkoEvgeniy/python-text-transformer"
@@ -31,8 +31,8 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}/issues
 AppUpdatesURL={#MyAppURL}/releases
-DefaultDirName={autopf}\Text Transformer Pro
-DefaultGroupName=Text Transformer Pro
+DefaultDirName={autopf}\Text Transformer
+DefaultGroupName=Text Transformer
 DisableProgramGroupPage=yes
 PrivilegesRequired=admin
 OutputDir={#OutputDir}
@@ -60,8 +60,8 @@ Source: "{#RepoRoot}\LICENSE.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#RepoRoot}\README.md"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\Text Transformer Pro"; Filename: "{app}\{#MyAppExeName}"
-Name: "{autodesktop}\Text Transformer Pro"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
+Name: "{autoprograms}\Text Transformer"; Filename: "{app}\{#MyAppExeName}"
+Name: "{autodesktop}\Text Transformer"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "Launch {#MyAppName}"; Flags: nowait postinstall skipifsilent

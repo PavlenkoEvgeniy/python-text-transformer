@@ -16,11 +16,11 @@ from ..domain.release import UpdateInfo
 from .icon import resource_path
 from .positioning import center_over_parent
 
-APP_NAME = "Text Transformer Pro"
+APP_NAME = "Text Transformer"
 LICENSE_NAME = "Freeware"
 COPYRIGHT_NOTICE = "Copyright © 2026"
 DESCRIPTION = (
-    "Text Transformer Pro converts text between uppercase, lowercase, "
+    "Text Transformer converts text between uppercase, lowercase, "
     "capitalize, and title case.\nIt runs offline and needs no account."
 )
 

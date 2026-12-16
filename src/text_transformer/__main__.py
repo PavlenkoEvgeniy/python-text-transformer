@@ -1,4 +1,4 @@
-"""Run Text Transformer Pro with ``python -m text_transformer``."""
+"""Run Text Transformer with ``python -m text_transformer``."""
 
 from .ui.app import main
 

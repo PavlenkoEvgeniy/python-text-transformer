@@ -21,7 +21,7 @@ from .updates import UpdateController
 
 
 def main() -> None:
-    """Start Text Transformer Pro."""
+    """Start Text Transformer."""
     settings_store = SettingsStore()
     settings = settings_store.load()
 

@@ -11,7 +11,7 @@ BuildArch:      %{_arch}
 %global __os_install_post %{nil}
 
 %description
-Text Transformer Pro converts text between uppercase, lowercase, capitalize,
+Text Transformer converts text between uppercase, lowercase, capitalize,
 and title case. The application is a self-contained PyInstaller build.
 
 %install
