@@ -1,1 +1,1 @@
-"""Tests package for text-transformer-pro."""
+"""Tests package for text-transformer."""

@@ -105,7 +105,7 @@ replaced. The only field is `check_updates` (bool, default `true`).
   payload is not stripped.
 - Windows: Inno Setup `packaging/windows/text-transformer.iss` with a new AppId, Start
   Menu entry, optional desktop icon, and uninstaller.
-- macOS: `hdiutil` wraps `Text Transformer Pro.app` plus an `/Applications` symlink into
+- macOS: `hdiutil` wraps `Text Transformer.app` plus an `/Applications` symlink into
   a `.dmg`.
 
 *Alternatives considered:* plain ZIP archives (no uninstaller or menu integration),

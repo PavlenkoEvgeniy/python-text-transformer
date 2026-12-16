@@ -14,14 +14,14 @@ from .clipboard import Clipboard
 
 
 class MainWindow:
-    """Text Transformer Pro's single window.
+    """Text Transformer's single window.
 
     The window never applies casing rules itself: every transformation goes
     through :class:`TransformText`, and clipboard access goes through the
     :class:`Clipboard` port.
     """
 
-    TITLE = "Text Transformer Pro"
+    TITLE = "Text Transformer"
     WINDOW_WIDTH = 460
     WINDOW_HEIGHT = 520
 

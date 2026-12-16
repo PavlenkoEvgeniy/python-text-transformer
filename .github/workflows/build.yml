@@ -98,11 +98,11 @@ jobs:
         run: |
           pyinstaller --onefile --windowed --icon=assets/icon.icns \
             --collect-data=text_transformer \
-            --name "Text Transformer Pro" main.py
+            --name "Text Transformer" main.py
           mkdir -p dist/dmg dist/installers
-          cp -R "dist/Text Transformer Pro.app" dist/dmg/
+          cp -R "dist/Text Transformer.app" dist/dmg/
           ln -s /Applications dist/dmg/Applications
-          hdiutil create -volname "Text Transformer Pro" \
+          hdiutil create -volname "Text Transformer" \
             -srcfolder dist/dmg -ov -format UDZO \
             "dist/installers/TextTransformer-${{ steps.version.outputs.value }}-macos.dmg"
 

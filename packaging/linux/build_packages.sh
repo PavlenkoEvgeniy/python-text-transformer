@@ -41,7 +41,7 @@ Maintainer: Pavlenko Evgeniy <pavlenkoevgeniy85@gmail.com>
 Installed-Size: $installed_size
 Depends: libc6
 Description: Desktop application for transforming text case
- Text Transformer Pro converts text between uppercase, lowercase,
+ Text Transformer converts text between uppercase, lowercase,
  capitalize, and title case. It is a self-contained PyInstaller build.
 EOF
 chmod 0644 "$debroot/DEBIAN/control"

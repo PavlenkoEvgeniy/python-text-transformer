@@ -53,13 +53,14 @@ class TestAboutDialog:
         )
         try:
             texts = widget_texts(dialog.window)
-            assert "Text Transformer Pro" in texts
+            assert "Text Transformer" in texts
             assert "Version 1.1.1" in texts
             assert "License: Freeware" in texts
             assert "Copyright © 2026" in texts
             assert "Author: Author" in texts
             assert "Email: mail@example.test" in texts
             assert any("uppercase" in text for text in texts)
+            assert not any("Pro" in text for text in texts)
             assert find_button(dialog.window, "Close") is not None
         finally:
             dialog.window.destroy()

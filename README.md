@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/icon.png" alt="Text Transformer Pro icon" width="128">
+  <img src="assets/icon.png" alt="Text Transformer icon" width="128">
 </p>
 
-# 🔤 Text Transformer Pro
+# 🔤 Text Transformer
 
 A small desktop application that converts text between **uppercase**, **lowercase**,
 **capitalize**, and **title case**. Paste or type text, pick a transformation, copy the
@@ -25,7 +25,7 @@ result — no browser tab, no account, no network needed.
 ## 🖼️ Screenshot
 
 <p align="center">
-  <img src="assets/screenshot.png" alt="Text Transformer Pro" width="480">
+  <img src="assets/screenshot.png" alt="Text Transformer" width="480">
 </p>
 
 ## 📖 Usage
@@ -64,8 +64,8 @@ Installers are attached to every GitHub release:
 |----------|-----------|
 | Debian / Ubuntu | `sudo apt remove text-transformer` |
 | Fedora / RHEL / openSUSE | `sudo dnf remove text-transformer` or `sudo zypper remove text-transformer` |
-| Windows | Settings → Apps → Text Transformer Pro → Uninstall |
-| macOS | Move Text Transformer Pro from Applications to the Trash |
+| Windows | Settings → Apps → Text Transformer → Uninstall |
+| macOS | Move Text Transformer from Applications to the Trash |
 
 The installers are **unsigned**. Windows SmartScreen and macOS Gatekeeper may warn; on
 macOS, right-click the application and choose **Open** the first time. The application
@@ -192,7 +192,7 @@ Installers are built by CI (`.github/workflows/build.yml`):
 |----------|-----------|
 | Linux | `packaging/linux/build_packages.sh` builds `.deb` and `.rpm` |
 | Windows | `packaging/windows/text-transformer.iss` (Inno Setup) builds `setup.exe` |
-| macOS | `hdiutil` wraps `Text Transformer Pro.app` into a `.dmg` |
+| macOS | `hdiutil` wraps `Text Transformer.app` into a `.dmg` |
 
 Regenerate every icon variant (PNG 1024, ICO with sizes 16–256, ICNS, a 256 px icon for
 the window, and the Linux package icon):
@@ -213,7 +213,7 @@ Pillow's bundled font, so it works on any maintainer machine.
 
 ## ℹ️ About
 
-- **Version:** 1.1.2
+- **Version:** 1.1.3
 - **License:** Freeware
 - **Author:** Pavlenko Evgeniy
 - **Email:** [pavlenkoevgeniy85@gmail.com](mailto:pavlenkoevgeniy85@gmail.com)
@@ -221,6 +221,12 @@ Pillow's bundled font, so it works on any maintainer machine.
 Copyright © 2026
 
 ## 📝 Changelog
+
+### Version 1.1.3
+
+- Removed the "Pro" suffix from the product name, window title, About dialog, installers,
+  shortcuts, and package descriptions (issue #2)
+- Renamed the Python distribution to `text-transformer`
 
 ### Version 1.1.2
 

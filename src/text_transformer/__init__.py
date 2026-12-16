@@ -1,6 +1,6 @@
-"""Text Transformer Pro - a desktop application for transforming text case."""
+"""Text Transformer - a desktop application for transforming text case."""
 
-__version__ = "1.1.2"
+__version__ = "1.1.3"
 __author__ = "Pavlenko Evgeniy"
 __email__ = "pavlenkoevgeniy85@gmail.com"
 

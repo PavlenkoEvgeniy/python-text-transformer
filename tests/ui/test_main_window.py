@@ -32,7 +32,7 @@ def make_window(**kwargs) -> tuple[MainWindow, MagicMock, MagicMock]:
 
 class TestConstruction:
     def test_constants(self) -> None:
-        assert MainWindow.TITLE == "Text Transformer Pro"
+        assert MainWindow.TITLE == "Text Transformer"
         assert MainWindow.WINDOW_WIDTH > 0
         assert MainWindow.WINDOW_HEIGHT > 0
 
@@ -56,7 +56,7 @@ class TestConstruction:
 
         window.build()
 
-        root.title.assert_called_once_with("Text Transformer Pro")
+        root.title.assert_called_once_with("Text Transformer")
         for name in sections:
             mocks[name].assert_called_once_with()
 

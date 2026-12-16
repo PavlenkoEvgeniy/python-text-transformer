@@ -1,7 +1,7 @@
 .PHONY: help install-dev test run icon pyinstaller clean
 
 help:
-	@echo "Text Transformer Pro - Build Commands"
+	@echo "Text Transformer - Build Commands"
 	@echo ""
 	@echo "  make install-dev  - Install the package in development mode with test deps"
 	@echo "  make test         - Run the test suite with coverage"
