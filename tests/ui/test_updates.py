@@ -55,20 +55,22 @@ INFO = UpdateInfo(
 )
 
 
-def make_controller(check: FakeCheck, **kwargs):
+def make_controller(check, **kwargs):
     updates: list[UpdateInfo] = []
     errors: list[str] = []
+    latest: list[bool] = []
     root = FakeRoot()
     controller = UpdateController(
         root=root,
-        check=check,  # type: ignore[arg-type]
+        check=check,
         target=PlatformTarget.WINDOWS,
         package_kind=None,
         on_update=updates.append,
         on_error=errors.append,
+        on_latest=lambda: latest.append(True),
         **kwargs,
     )
-    return controller, root, updates, errors
+    return controller, root, updates, errors, latest
 
 
 def wait_for_thread(controller: UpdateController) -> None:
@@ -80,7 +82,7 @@ def wait_for_thread(controller: UpdateController) -> None:
 class TestUpdateController:
     def test_successful_check_reports_update(self) -> None:
         check = FakeCheck(info=INFO)
-        controller, root, updates, errors = make_controller(check)
+        controller, root, updates, errors, latest = make_controller(check)
 
         controller.check(manual=True)
         wait_for_thread(controller)
@@ -88,11 +90,12 @@ class TestUpdateController:
 
         assert updates == [INFO]
         assert errors == []
+        assert latest == []
         assert check.calls == [(PlatformTarget.WINDOWS, None)]
 
-    def test_no_update_reports_nothing(self) -> None:
+    def test_automatic_no_update_is_silent(self) -> None:
         check = FakeCheck(info=None)
-        controller, root, updates, errors = make_controller(check)
+        controller, root, updates, errors, latest = make_controller(check)
 
         controller.check(manual=False)
         wait_for_thread(controller)
@@ -100,10 +103,23 @@ class TestUpdateController:
 
         assert updates == []
         assert errors == []
+        assert latest == []
+
+    def test_manual_no_update_reports_latest(self) -> None:
+        check = FakeCheck(info=None)
+        controller, root, updates, errors, latest = make_controller(check)
+
+        controller.check(manual=True)
+        wait_for_thread(controller)
+        assert root.run_until(lambda: bool(latest))
+
+        assert latest == [True]
+        assert updates == []
+        assert errors == []
 
     def test_manual_failure_is_reported(self) -> None:
         check = FakeCheck(error=OSError("offline"))
-        controller, root, updates, errors = make_controller(check)
+        controller, root, updates, errors, latest = make_controller(check)
 
         controller.check(manual=True)
         wait_for_thread(controller)
@@ -111,10 +127,11 @@ class TestUpdateController:
 
         assert errors == ["offline"]
         assert updates == []
+        assert latest == []
 
     def test_automatic_failure_is_silent(self) -> None:
         check = FakeCheck(error=OSError("offline"))
-        controller, root, updates, errors = make_controller(check)
+        controller, root, updates, errors, latest = make_controller(check)
 
         controller.check(manual=False)
         wait_for_thread(controller)
@@ -125,7 +142,7 @@ class TestUpdateController:
 
     def test_error_without_message_uses_type_name(self) -> None:
         check = FakeCheck(error=OSError())
-        controller, root, updates, errors = make_controller(check)
+        controller, root, updates, errors, latest = make_controller(check)
 
         controller.check(manual=True)
         wait_for_thread(controller)
@@ -134,7 +151,7 @@ class TestUpdateController:
 
     def test_automatic_check_is_scheduled_after_delay(self) -> None:
         check = FakeCheck(info=INFO)
-        controller, root, updates, errors = make_controller(check)
+        controller, root, updates, errors, latest = make_controller(check)
 
         controller.schedule_automatic()
 
@@ -147,7 +164,7 @@ class TestUpdateController:
         root = FakeRoot()
         controller = UpdateController(
             root=root,
-            check=check,  # type: ignore[arg-type]
+            check=check,
             target=PlatformTarget.LINUX,
             package_kind="rpm",
             on_update=lambda info: None,
@@ -162,7 +179,7 @@ class TestUpdateController:
 
     def test_second_check_while_running_marks_manual_pending(self) -> None:
         check = FakeCheck(info=None)
-        controller, root, updates, errors = make_controller(check)
+        controller, root, updates, errors, latest = make_controller(check)
         controller._running = True
 
         controller.check(manual=True)
@@ -175,11 +192,11 @@ class TestUpdateController:
 
         release = Release(tag="v1.0.0", page_url="https://example.test")
         check = CheckForUpdates(FakeReleaseFeed(release), Version((1, 0, 0)))
-        controller, root, updates, errors = make_controller(check)  # type: ignore[arg-type]
+        controller, root, updates, errors, latest = make_controller(check)
 
         controller.check(manual=True)
         wait_for_thread(controller)
-        root.run_until(lambda: False, limit=200)
+        assert root.run_until(lambda: bool(latest))
 
         assert updates == []
         assert errors == []

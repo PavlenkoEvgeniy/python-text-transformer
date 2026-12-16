@@ -40,6 +40,7 @@ class UpdateController:
         package_kind: str | None,
         on_update: Callable[[UpdateInfo], None],
         on_error: Callable[[str], None],
+        on_latest: Callable[[], None] | None = None,
         startup_delay_ms: int = STARTUP_DELAY_MS,
         poll_interval_ms: int = POLL_INTERVAL_MS,
     ) -> None:
@@ -49,6 +50,7 @@ class UpdateController:
         self._package_kind = package_kind
         self._on_update = on_update
         self._on_error = on_error
+        self._on_latest = on_latest
         self._startup_delay_ms = startup_delay_ms
         self._poll_interval_ms = poll_interval_ms
 
@@ -116,3 +118,5 @@ class UpdateController:
             return
         if event.info is not None:
             self._on_update(event.info)
+        elif event.manual and self._on_latest is not None:
+            self._on_latest()

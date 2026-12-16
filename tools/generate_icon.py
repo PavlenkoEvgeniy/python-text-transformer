@@ -29,6 +29,7 @@ PACKAGING_ICON = ROOT / "packaging" / "linux" / "text-transformer.png"
 S = 2048
 FINAL_SIZE = 1024
 PACKAGE_SIZE = 256
+ABOUT_SIZE = 96
 
 GRADIENT_STOPS = (
     (30, 27, 75),     # indigo-950
@@ -197,12 +198,16 @@ def main() -> None:
     package_icon = icon.resize((PACKAGE_SIZE, PACKAGE_SIZE), Image.Resampling.LANCZOS)
     package_icon.save(PACKAGE / "icon.png", optimize=True)
     package_icon.save(PACKAGING_ICON, optimize=True)
+    icon.resize((ABOUT_SIZE, ABOUT_SIZE), Image.Resampling.LANCZOS).save(
+        PACKAGE / "icon-96.png", optimize=True
+    )
 
     for path in (
         ASSETS / "icon.png",
         ASSETS / "icon.ico",
         ASSETS / "icon.icns",
         PACKAGE / "icon.png",
+        PACKAGE / "icon-96.png",
         PACKAGING_ICON,
     ):
         print(f"Wrote {path}")

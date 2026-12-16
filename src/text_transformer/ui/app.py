@@ -14,7 +14,7 @@ from ..infrastructure.github_release_feed import GitHubReleaseFeed
 from ..infrastructure.platform_info import current_target, package_kind_for_target
 from ..infrastructure.settings_store import Settings, SettingsStore
 from .clipboard import TkClipboard
-from .dialogs import show_update_available, show_update_error
+from .dialogs import UpdateDialog, show_no_update, show_update_error
 from .icon import load_icon
 from .main_window import MainWindow
 from .updates import UpdateController
@@ -32,17 +32,7 @@ def main() -> None:
     target = current_target()
 
     def handle_update(info: UpdateInfo) -> None:
-        if not show_update_available(root, info):
-            return
-        try:
-            opened = open_url(info.download_url)
-        except ValueError as error:
-            show_update_error(root, str(error))
-            return
-        if not opened:
-            show_update_error(
-                root, f"Could not open the download page: {info.download_url}"
-            )
+        UpdateDialog(root, info, on_download=open_url)
 
     updates = UpdateController(
         root=root,
@@ -51,6 +41,7 @@ def main() -> None:
         package_kind=package_kind_for_target(target),
         on_update=handle_update,
         on_error=lambda message: show_update_error(root, message),
+        on_latest=lambda: show_no_update(root, __version__),
     )
 
     def save_automatic_updates(enabled: bool) -> None:

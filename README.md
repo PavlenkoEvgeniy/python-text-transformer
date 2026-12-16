@@ -169,8 +169,9 @@ make test
 python -m pytest -v
 ```
 
-The suite never creates a real Tk root, so it runs on a headless machine and in CI.
-Coverage is reported for the package on every run.
+Most of the suite needs no display. The dialog-construction tests skip when Tk cannot
+start, and CI runs the Linux suite under `xvfb` so they always execute. Coverage is
+reported for the package on every run.
 
 ## 🔨 Building
 
@@ -211,7 +212,7 @@ Pillow's bundled font, so it works on any maintainer machine.
 
 ## ℹ️ About
 
-- **Version:** 1.1.0
+- **Version:** 1.1.1
 - **License:** Freeware
 - **Author:** Pavlenko Evgeniy
 - **Email:** [pavlenkoevgeniy85@gmail.com](mailto:pavlenkoevgeniy85@gmail.com)
@@ -219,6 +220,14 @@ Pillow's bundled font, so it works on any maintainer machine.
 Copyright © 2026
 
 ## 📝 Changelog
+
+### Version 1.1.1
+
+- The About window now matches the Image Manipulator dialog: product icon, centered
+  modal layout, and a Close button
+- The update prompt now uses the same in-app dialog with Download and Later buttons,
+  and a manual check reports when the running version is already the latest
+- Refreshed the screenshot
 
 ### Version 1.1.0
 

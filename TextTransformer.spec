@@ -11,7 +11,10 @@ a = Analysis(
     ['main.py'],
     pathex=['src'],
     binaries=[],
-    datas=[('src/text_transformer/icon.png', 'text_transformer')],
+    datas=[
+        ('src/text_transformer/icon.png', 'text_transformer'),
+        ('src/text_transformer/icon-96.png', 'text_transformer'),
+    ],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
