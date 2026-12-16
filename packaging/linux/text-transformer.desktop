@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Text Transformer Pro
+GenericName=Text Case Converter
+Comment=Transform text between uppercase, lowercase, capitalize, and title case
+Exec=text-transformer
+Icon=text-transformer
+Terminal=false
+Categories=Utility;TextTools;
+Keywords=text;case;uppercase;lowercase;title;
+StartupNotify=true

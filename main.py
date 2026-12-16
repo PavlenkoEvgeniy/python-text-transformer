@@ -1,14 +1,16 @@
-"""
-Legacy entry point for backward compatibility.
+"""Entry point for running the application from a source checkout.
 
-This file is kept for users who previously ran `python main.py`.
-For new installations, prefer:
-    python -m text_transformer.gui
-or after installing:
-    text-transformer
+``python main.py`` works without installing the package: the ``src`` directory
+is added to ``sys.path`` unless the application is running as a frozen build.
 """
 
-from text_transformer.gui import main
+import sys
+from pathlib import Path
+
+if not getattr(sys, "frozen", False):
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+
+from text_transformer.ui.app import main  # noqa: E402
 
 if __name__ == "__main__":
     main()
