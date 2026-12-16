@@ -1,11 +1,17 @@
 # -*- mode: python ; coding: utf-8 -*-
 
+import sys
+
+icon = {
+    "win32": "assets/icon.ico",
+    "darwin": "assets/icon.icns",
+}.get(sys.platform, "assets/icon.png")
 
 a = Analysis(
     ['main.py'],
-    pathex=[],
+    pathex=['src'],
     binaries=[],
-    datas=[],
+    datas=[('src/text_transformer/icon.png', 'text_transformer')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
@@ -35,4 +41,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+    icon=icon,
 )

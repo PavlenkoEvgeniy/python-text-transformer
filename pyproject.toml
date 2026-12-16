@@ -4,18 +4,20 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "text-transformer-pro"
-version = "1.0.4"
+version = "1.1.0"
 description = "A desktop application for transforming text case"
-readme = "Readme.md"
+readme = "README.md"
 license = {text = "Freeware"}
 authors = [
-    {name = "Pavlenko Evgeny", email = "pavlenkoevgeniy85@gmail.com"}
+    {name = "Pavlenko Evgeniy", email = "pavlenkoevgeniy85@gmail.com"}
 ]
 requires-python = ">=3.10"
+keywords = ["text", "case", "uppercase", "lowercase", "title", "tkinter", "gui"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: End Users/Desktop",
     "License :: Freeware",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
@@ -31,41 +33,45 @@ dependencies = []
 dev = [
     "pytest>=7.0",
     "pytest-cov>=4.0",
-    "pytest-mock>=3.10",
 ]
 
 [project.scripts]
-text-transformer = "text_transformer.gui:main"
+text-transformer = "text_transformer.ui.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+text_transformer = ["icon.png"]
 
 [tool.pytest.ini_options]
 minversion = "7.0"
-addopts = "-ra -q --strict-markers"
+addopts = "-ra -q --strict-markers --cov=text_transformer --cov-branch --cov-report=term-missing"
 testpaths = ["tests"]
+pythonpath = ["src"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
 markers = [
-    "unit: Unit tests for core functionality",
-    "integration: Integration tests with GUI components",
-    "slow: Tests that take longer to run",
+    "unit: Unit tests for domain and application logic",
+    "integration: Tests spanning adapters and the UI",
 ]
 
 [tool.coverage.run]
-source = ["src"]
+source = ["text_transformer"]
+branch = true
 omit = [
     "*/tests/*",
     "*/test_*.py",
-    "*/__pycache__/*",
 ]
 
 [tool.coverage.report]
+show_missing = true
 exclude_lines = [
     "pragma: no cover",
     "def __repr__",
-    "raise AssertionError",
-    "raise NotImplementedError",
-    "if __name__ == .__main__.:",
     "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
     "@abstractmethod",
 ]
 
@@ -85,7 +91,7 @@ select = [
     "C4", # flake8-comprehensions
 ]
 ignore = [
-    "E501",  # line too long (handled by formatter)
+    "E501",  # line too long (handled by the formatter)
     "B008",  # do not perform function call in argument defaults
 ]
 
