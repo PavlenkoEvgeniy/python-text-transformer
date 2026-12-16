@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "text-transformer-pro"
-version = "1.1.1"
+version = "1.1.2"
 description = "A desktop application for transforming text case"
 readme = "README.md"
 license = {text = "Freeware"}

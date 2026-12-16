@@ -85,6 +85,15 @@ class MainWindow:
         self._create_buttons_section()
         self._create_result_section()
         self._bind_events()
+        self._fit_window()
+
+    def _fit_window(self) -> None:
+        """Size the window to its content and prevent user resizing."""
+        self._root.update_idletasks()
+        width = max(self.WINDOW_WIDTH, self._root.winfo_reqwidth())
+        height = max(self.WINDOW_HEIGHT, self._root.winfo_reqheight())
+        self._root.geometry(f"{width}x{height}")
+        self._root.resizable(False, False)
 
     def run(self) -> None:
         """Build the window and enter the Tk event loop."""

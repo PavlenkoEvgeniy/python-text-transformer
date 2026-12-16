@@ -14,6 +14,7 @@ result — no browser tab, no account, no network needed.
 - 🖱️ **Clipboard actions** — right-click to paste into the input or copy the result
 - 👁️ **Read-only result** — the output cannot be edited by accident
 - 🧹 **Clear** — resets the input and the result in one click
+- 📐 **Fixed window size** — the window always shows every control and cannot be resized
 - 🌍 **Unicode-aware** — accented characters, Cyrillic, Greek, and other cased scripts are converted correctly
 - 🎨 **Product icon** — the window, the executable, and every installer share one icon
 - 🔄 **Update check** — optional check for a newer release with a direct download for your OS
@@ -212,7 +213,7 @@ Pillow's bundled font, so it works on any maintainer machine.
 
 ## ℹ️ About
 
-- **Version:** 1.1.1
+- **Version:** 1.1.2
 - **License:** Freeware
 - **Author:** Pavlenko Evgeniy
 - **Email:** [pavlenkoevgeniy85@gmail.com](mailto:pavlenkoevgeniy85@gmail.com)
@@ -220,6 +221,11 @@ Pillow's bundled font, so it works on any maintainer machine.
 Copyright © 2026
 
 ## 📝 Changelog
+
+### Version 1.1.2
+
+- Fixed the main window to a size that always shows every control and disabled
+  user resizing (issue #1)
 
 ### Version 1.1.1
 

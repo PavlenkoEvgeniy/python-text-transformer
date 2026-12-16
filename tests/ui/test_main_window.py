@@ -9,6 +9,7 @@ import pytest
 
 from text_transformer.application.transform_text import TransformText
 from text_transformer.ui import main_window
+from text_transformer.ui.clipboard import TkClipboard
 from text_transformer.ui.main_window import MainWindow
 
 
@@ -45,6 +46,7 @@ class TestConstruction:
             "_create_buttons_section",
             "_create_result_section",
             "_bind_events",
+            "_fit_window",
         ]
         mocks = {}
         for name in sections:
@@ -57,6 +59,44 @@ class TestConstruction:
         root.title.assert_called_once_with("Text Transformer Pro")
         for name in sections:
             mocks[name].assert_called_once_with()
+
+
+class TestFixedWindow:
+    def test_fit_window_uses_content_when_larger(self) -> None:
+        window, root, _ = make_window()
+        root.winfo_reqwidth.return_value = 700
+        root.winfo_reqheight.return_value = 800
+
+        window._fit_window()
+
+        root.update_idletasks.assert_called_once_with()
+        root.geometry.assert_called_once_with("700x800")
+        root.resizable.assert_called_once_with(False, False)
+
+    def test_fit_window_keeps_default_floor(self) -> None:
+        window, root, _ = make_window()
+        root.winfo_reqwidth.return_value = 100
+        root.winfo_reqheight.return_value = 100
+
+        window._fit_window()
+
+        root.geometry.assert_called_once_with(
+            f"{MainWindow.WINDOW_WIDTH}x{MainWindow.WINDOW_HEIGHT}"
+        )
+
+    def test_build_disables_resizing(self, tk_root) -> None:
+        window = MainWindow(
+            tk_root,
+            TransformText(),
+            TkClipboard(tk_root),
+            version="1.1.2",
+            author="Author",
+            email="mail@example.test",
+        )
+
+        window.build()
+
+        assert tk_root.resizable() == (False, False)
 
 
 class TestTransform:
