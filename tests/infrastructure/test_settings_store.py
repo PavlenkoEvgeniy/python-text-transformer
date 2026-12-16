@@ -81,14 +81,14 @@ class TestDefaultPath:
     def test_linux_without_xdg(self, monkeypatch, tmp_path: Path) -> None:
         monkeypatch.setattr(sys, "platform", "linux")
         monkeypatch.delenv("XDG_CONFIG_HOME", raising=False)
-        monkeypatch.setenv("HOME", str(tmp_path))
+        monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path))
         assert default_settings_path() == (
             tmp_path / ".config" / APP_DIR_NAME / "settings.json"
         )
 
     def test_macos(self, monkeypatch, tmp_path: Path) -> None:
         monkeypatch.setattr(sys, "platform", "darwin")
-        monkeypatch.setenv("HOME", str(tmp_path))
+        monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path))
         assert default_settings_path() == (
             tmp_path / "Library" / "Application Support" / APP_DIR_NAME / "settings.json"
         )
